@@ -24,3 +24,34 @@ export function equityChart(pts, base, w = 800, h = 240) {
   const pos = (i) => ({ x: (X(i) / w) * 100, y: (Y(pts[i].bal) / h) * 100 });
   return { html, pos };
 }
+
+// Donut (pie with a hole). segs: [{v, color}], main/sub = text in the middle.
+export function donut(segs, main, sub) {
+  const total = segs.reduce((a, s) => a + s.v, 0);
+  const R = 54, C = 2 * Math.PI * R;
+  const live = segs.filter((s) => s.v > 0);
+  let off = 0, arcs = '';
+  for (const s of live) {
+    const len = (s.v / total) * C, gap = live.length > 1 ? 2 : 0, dash = Math.max(0, len - gap);
+    arcs += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+    off += len;
+  }
+  return `<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="${main} ${sub}">
+    <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--border)" stroke-width="18"/>${arcs}
+    <text x="70" y="72" text-anchor="middle" class="dn-main">${main}</text>
+    <text x="70" y="90" text-anchor="middle" class="dn-sub">${sub}</text></svg>`;
+}
+
+// Histogram of R-multiples. bins: [{label, n, neg}]
+export function rHist(bins) {
+  const w = 420, h = 170, left = 8, base = 134, top = 22;
+  const max = Math.max(1, ...bins.map((b) => b.n));
+  const bw = (w - left * 2) / bins.length;
+  const bars = bins.map((b, i) => {
+    const bh = (b.n / max) * (base - top), x = left + i * bw + 3;
+    return `<rect x="${x.toFixed(1)}" y="${(base - bh).toFixed(1)}" width="${(bw - 6).toFixed(1)}" height="${Math.max(bh, b.n ? 2 : 0).toFixed(1)}" rx="3" fill="var(${b.neg ? '--loss' : '--win'})"/>` +
+      (b.n ? `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${(base - bh - 5).toFixed(1)}" text-anchor="middle" class="hist-n">${b.n}</text>` : '') +
+      `<text x="${(x + (bw - 6) / 2).toFixed(1)}" y="${base + 16}" text-anchor="middle" class="hist-t">${b.label}</text>`;
+  }).join('');
+  return `<svg class="hist" viewBox="0 0 ${w} ${h}" role="img" aria-label="Distribution of R-multiples"><line x1="${left}" x2="${w - left}" y1="${base}" y2="${base}" stroke="var(--border)"/>${bars}</svg>`;
+}

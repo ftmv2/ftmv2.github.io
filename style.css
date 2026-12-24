@@ -233,3 +233,24 @@ input[type=datetime-local], input[type=date] { min-width: 0; max-width: 100%; }
 .link:hover { text-decoration: underline; }
 #loginErr.ok { color: var(--win); }
 #loginErr:not(.ok) { color: var(--loss); }
+
+/* ---- v3: dashboard extras, accounts, warnings ---- */
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sec-h { margin: 22px 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.donut { width: 140px; height: 140px; flex: none; }
+.dn-main { fill: var(--text); font: 600 20px var(--font); }
+.dn-sub { fill: var(--muted); font: 11px var(--font); }
+.legend { flex: 1 1 140px; display: grid; gap: 8px; min-width: 0; }
+.lg { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: 13px; }
+.lg i { width: 10px; height: 10px; border-radius: 50%; }
+.lg-l small { display: block; font-size: 11px; }
+.hist { width: 100%; height: auto; display: block; }
+.hist-t { fill: var(--muted); font: 10px var(--font); }
+.hist-n { fill: var(--text); font: 600 11px var(--font); }
+.kpi[title] { cursor: help; }
+.mk-sum { margin: 0 0 12px; }
+.warn { background: color-mix(in srgb, var(--loss) 14%, transparent); border: 1px solid color-mix(in srgb, var(--loss) 40%, transparent); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
+.tzn { font-style: normal; color: var(--accent); font-size: 11px; }
+.acc .act + .act { margin-top: 6px; }
+@media (max-width: 860px) { .three { grid-template-columns: 1fr; } }
